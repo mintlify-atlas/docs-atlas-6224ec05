@@ -1,0 +1,91 @@
+---
+title: "Catppuccin for Nix: soothing pastel theming"
+description: "Apply the Catppuccin pastel theme across your NixOS system and home-manager config with one option. Supports 80+ apps, 4 flavors, and 14 accent colors."
+---
+
+Catppuccin for Nix brings the beloved [Catppuccin](https://catppuccin.com) pastel color palette to your NixOS and home-manager configurations. With a single `catppuccin.enable = true`, you can theme your entire system — terminals, editors, browsers, desktop environment components, and more — all from one consistent, declarative configuration.
+
+<CardGroup cols={2}>
+  <Card title="Get started with Flakes" icon="snowflake" href="/getting-started/flakes">
+    The recommended setup for most users. Add catppuccin/nix as a flake input and import the module.
+  </Card>
+  <Card title="Get started without Flakes" icon="box" href="/getting-started/stable-nix">
+    Use npins or Nix channels to add catppuccin/nix to a non-flake configuration.
+  </Card>
+  <Card title="Global configuration" icon="sliders" href="/configuration/global-options">
+    Set flavor, accent, and enable theming globally with top-level catppuccin options.
+  </Card>
+  <Card title="Supported programs" icon="grid" href="/modules/supported-programs">
+    Browse all 80+ applications with Catppuccin theme support.
+  </Card>
+</CardGroup>
+
+## What is Catppuccin for Nix?
+
+Catppuccin is a community-driven pastel theme available for hundreds of applications. This project packages it for Nix, giving you NixOS and home-manager modules that configure each supported application's colorscheme declaratively.
+
+Four flavors are available — **Latte** (light), **Frappé**, **Macchiato**, and **Mocha** (darkest) — along with 14 accent colors. You set them once globally, and every enabled module inherits them automatically.
+
+## Quick example
+
+```nix flake.nix
+{
+  inputs = {
+    nixpkgs.url = "nixpkgs/nixos-unstable";
+    catppuccin.url = "github:catppuccin/nix";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { nixpkgs, catppuccin, home-manager, ... }: {
+    nixosConfigurations.my-pc = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./configuration.nix
+        catppuccin.nixosModules.catppuccin
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.users.alice = {
+            imports = [
+              ./home.nix
+              catppuccin.homeModules.catppuccin
+            ];
+          };
+        }
+      ];
+    };
+  };
+}
+```
+
+Then in your home configuration:
+
+```nix home.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+  };
+}
+```
+
+That's it — every supported program you have enabled will be themed automatically.
+
+## How it's organized
+
+<CardGroup cols={2}>
+  <Card title="Home Manager module" icon="house" href="/modules/home-manager">
+    Per-user theming for terminals, editors, and user-space apps.
+  </Card>
+  <Card title="NixOS module" icon="display" href="/modules/nixos">
+    System-wide theming for bootloaders, display managers, and GTK.
+  </Card>
+  <Card title="Flavors and accents" icon="palette" href="/configuration/flavors-and-accents">
+    Choose from 4 flavors and 14 accent colors.
+  </Card>
+  <Card title="Binary cache" icon="bolt" href="/configuration/binary-cache">
+    Speed up builds with the Catppuccin Cachix binary cache.
+  </Card>
+</CardGroup>

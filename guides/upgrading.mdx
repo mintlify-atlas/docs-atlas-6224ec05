@@ -1,0 +1,128 @@
+---
+title: "How to upgrade catppuccin/nix to a new stable release"
+description: "Learn how catppuccin/nix versioning tracks NixOS releases, how to switch branches in your flake, and what breaking changes to expect when upgrading."
+---
+
+catppuccin/nix follows the NixOS release cadence. Rather than maintaining its own independent version scheme, the project ships a `main` branch for NixOS unstable users and a `release-YY.MM` branch for each NixOS stable release. This means upgrading catppuccin/nix is usually as simple as switching which branch your flake input points to.
+
+## Branch overview
+
+| Branch | NixOS channel | When to use |
+|---|---|---|
+| `main` | `nixos-unstable` | You track nixpkgs unstable |
+| `release-25.05` | `nixos-25.05` | You are on NixOS 25.05 |
+| `release-25.11` | `nixos-25.11` | You are on NixOS 25.11 |
+
+## Upgrading to a new stable release
+
+<Steps>
+  <Step title="Update your flake input URL">
+    Change the `catppuccin` input in your `flake.nix` to point to the branch that matches your NixOS release.
+
+    ```nix flake.nix
+    {
+      inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+
+        # Change this line to match your NixOS release
+        catppuccin.url = "github:catppuccin/nix/release-25.11";
+      };
+    }
+    ```
+
+    For unstable users, use the `main` branch:
+
+    ```nix flake.nix
+    {
+      inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+        catppuccin.url = "github:catppuccin/nix/main";
+      };
+    }
+    ```
+  </Step>
+
+  <Step title="Update your flake lock file">
+    Run the following command to pull the latest version of the new branch:
+
+    ```bash
+    nix flake update catppuccin
+    ```
+  </Step>
+
+  <Step title="Review breaking changes">
+    Check the [changelog](/changelog/latest) for any breaking changes introduced in the new release. The most common breaking changes involve dropped nixpkgs support and renamed module attributes.
+  </Step>
+
+  <Step title="Rebuild your system">
+    Apply the updated configuration:
+
+    ```bash
+    # NixOS
+    sudo nixos-rebuild switch
+
+    # home-manager standalone
+    home-manager switch
+    ```
+  </Step>
+</Steps>
+
+## Renamed flake attribute: `homeManagerModules` → `homeModules`
+
+As of v1.2.0, the flake attribute for home-manager modules was renamed from `homeManagerModules` to `homeModules` to align with the standard naming convention used by nixpkgs and other flakes.
+
+The old name still works but emits a deprecation warning at evaluation time:
+
+```
+warning: Obsolete Flake attribute `catppuccin.homeManagerModules.catppuccin' is used.
+         It was renamed to `catppuccin.homeModules.catppuccin`.
+```
+
+Update your NixOS or home-manager configuration to use the new attribute name:
+
+```nix
+# Before (deprecated, still works)
+{ inputs, ... }: {
+  imports = [ inputs.catppuccin.homeManagerModules.catppuccin ];
+}
+
+# After (correct)
+{ inputs, ... }: {
+  imports = [ inputs.catppuccin.homeModules.catppuccin ];
+}
+```
+
+<Warning>
+  `homeManagerModules` will be removed in a future major release. Migrate to `homeModules` to avoid breakage.
+</Warning>
+
+## Minimum supported nixpkgs check
+
+catppuccin/nix enforces a minimum supported nixpkgs release. If you are on a version of nixpkgs that is no longer supported, evaluation will fail with a message referencing `catppuccin.enableReleaseCheck`.
+
+By default (`enableReleaseCheck = true`), an unsupported version emits a **warning** at evaluation time. Setting it to `false` converts this into a hard **assertion** that fails evaluation entirely — use this in CI or when you want strict enforcement rather than a soft warning:
+
+```nix
+{
+  catppuccin.enableReleaseCheck = false; # turns warning into a hard failure
+}
+```
+
+## Breaking changes by release
+
+### 25.11
+
+<Warning>
+  **nixpkgs 24.11 support has been dropped.** If you are still on NixOS 24.11, you must stay on the `release-25.05` branch or upgrade your system before updating catppuccin/nix.
+</Warning>
+
+The `release-25.11` branch requires nixpkgs 25.05 or later. Users tracking `nixos-unstable` are unaffected.
+
+### 25.05
+
+<Warning>
+  **nixpkgs 24.11 support was dropped** and the `home-manager` GTK module (`home-manager/gtk`) was removed in this release.
+</Warning>
+
+If you relied on the GTK home-manager module, you will need to configure GTK theming manually or use the NixOS GTK options instead after upgrading to 25.05.

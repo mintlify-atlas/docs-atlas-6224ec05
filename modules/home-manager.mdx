@@ -1,0 +1,163 @@
+---
+title: "Home Manager module for Catppuccin theming"
+description: "Configure Catppuccin themes for 80+ user-space applications declaratively through home-manager, with per-program flavor and accent overrides."
+---
+
+The home-manager module lets you apply Catppuccin themes to user-space applications — terminals, editors, browsers, status bars, and more — entirely through your Nix configuration. Each supported program gets its own set of options under the `catppuccin` attribute, and you can enable all of them at once with a single top-level toggle.
+
+## Importing the module
+
+<Tabs>
+  <Tab title="Flakes">
+    Add `catppuccin/nix` as a flake input and import `catppuccin.homeModules.catppuccin` in your home-manager configuration:
+
+    ```nix flake.nix
+    {
+      inputs = {
+        nixpkgs.url = "nixpkgs/nixos-unstable";
+        catppuccin.url = "github:catppuccin/nix";
+        home-manager = {
+          url = "github:nix-community/home-manager";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
+      };
+
+      outputs = { nixpkgs, catppuccin, home-manager, ... }: {
+        homeConfigurations.alice = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          modules = [
+            ./home.nix
+            catppuccin.homeModules.catppuccin
+          ];
+        };
+      };
+    }
+    ```
+  </Tab>
+  <Tab title="Without flakes">
+    Import the module by path using `npins`. See [stable Nix setup](/getting-started/stable-nix) for full instructions.
+
+    ```nix home.nix
+    let
+      sources = import ./npins;
+    in
+    {
+      imports = [
+        (sources.catppuccin + "/modules/home-manager")
+      ];
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  The `homeManagerModules` attribute is a deprecated alias for `homeModules`. Use `catppuccin.homeModules.catppuccin` in all new configurations.
+</Note>
+
+## Global enable
+
+Setting `catppuccin.enable = true` at the top level automatically enables Catppuccin for every supported program you have configured in home-manager. You can set a global flavor and accent that all modules inherit by default.
+
+```nix home.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+  };
+}
+```
+
+When `catppuccin.enable` is `true`, any program module whose corresponding `programs.<name>.enable` is `true` will be themed automatically — no need to enable each one individually.
+
+## Per-program options
+
+Every supported program exposes at least two options:
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `catppuccin.<program>.enable` | `bool` | Enable Catppuccin theming for this program. |
+| `catppuccin.<program>.flavor` | `enum` | Override the flavor for this program (`latte`, `frappe`, `macchiato`, `mocha`). Defaults to the global `catppuccin.flavor`. |
+| `catppuccin.<program>.accent` | `enum` | Override the accent color (where supported). Defaults to the global `catppuccin.accent`. |
+
+Not every program supports the `accent` option — it is only available where the upstream port provides accent color variants.
+
+## Configuration examples
+
+### Neovim
+
+The neovim module installs and configures the [catppuccin/nvim](https://github.com/catppuccin/nvim) plugin. Extra settings are passed directly to the plugin's `setup()` call.
+
+```nix home.nix
+{
+  catppuccin.nvim = {
+    enable = true;
+    flavor = "macchiato";
+    settings = {
+      integrations = {
+        treesitter = true;
+        telescope.enabled = true;
+      };
+      term_colors = true;
+    };
+  };
+}
+```
+
+<Tip>
+  The `settings` attribute accepts any option supported by `catppuccin.nvim`'s setup function, merged on top of the module's defaults.
+</Tip>
+
+### Kitty
+
+The kitty module sets `programs.kitty.themeFile` to the matching Catppuccin theme file.
+
+```nix home.nix
+{
+  programs.kitty.enable = true;
+
+  catppuccin.kitty = {
+    enable = true;
+    flavor = "mocha";
+  };
+}
+```
+
+### Firefox
+
+The Firefox module themes profiles via the [Firefox Color](https://color.firefox.com) extension. It supports per-profile configuration and an optional `force` flag to override existing settings.
+
+```nix home.nix
+{
+  programs.firefox = {
+    enable = true;
+    profiles.default = {};
+  };
+
+  catppuccin.firefox = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+    profiles.default = {
+      enable = true;
+      flavor = "latte";   # override per-profile
+      accent = "pink";
+    };
+  };
+}
+```
+
+<Note>
+  The same module also covers `librewolf` and `floorp` through the same profile-based pattern — use `catppuccin.librewolf` or `catppuccin.floorp` respectively. Chromium-based browsers (Brave, Chromium, Vivaldi) are handled via a separate `catppuccin.brave` / `catppuccin.chromium` / `catppuccin.vivaldi` module.
+</Note>
+
+## See also
+
+<CardGroup cols={2}>
+  <Card title="Supported programs" icon="grid" href="/modules/supported-programs">
+    Full list of every home-manager program with Catppuccin support.
+  </Card>
+  <Card title="NixOS module" icon="display" href="/modules/nixos">
+    System-level theming for bootloaders, display managers, and GTK.
+  </Card>
+</CardGroup>

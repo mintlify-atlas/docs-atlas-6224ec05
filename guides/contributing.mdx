@@ -1,0 +1,162 @@
+---
+title: "Contributing a new program port to catppuccin/nix flake"
+description: "Step-by-step guide to adding a new program port, writing tests, formatting commit messages, and understanding the release process for maintainers."
+---
+
+catppuccin/nix welcomes contributions of new program ports from the community. A port is a NixOS or home-manager module that applies the Catppuccin theme to a specific program. This guide walks you through the full process of adding one.
+
+<Note>
+  Only official ports from the [Catppuccin GitHub organization](https://github.com/catppuccin) are accepted. Unofficial or community-maintained theme sources will not be merged.
+</Note>
+
+## Adding a port
+
+<Steps>
+  <Step title="Create the module file">
+    Create a new `.nix` file in the appropriate modules directory:
+
+    - `modules/home-manager/` for programs configured through home-manager
+    - `modules/nixos/` for system-level programs configured through NixOS
+
+    Name the file after the port (for example, `bat.nix` or `helix.nix`).
+  </Step>
+
+  <Step title="Define the catppuccin options">
+    Every port must expose at minimum `catppuccin.enable` and `catppuccin.flavor`. The `catppuccin.accent` option should be added when the upstream theme supports accent colors.
+
+    Both `catppuccin.flavor` and `catppuccin.accent` must default to the global values from `config.catppuccin.flavor` and `config.catppuccin.accent` respectively, so that the global enable/flavor/accent settings propagate automatically.
+
+    ```nix modules/home-manager/yourport.nix
+    { catppuccinLib }:
+    { config, lib, ... }:
+
+    let
+      cfg = config.catppuccin.yourport;
+    in
+    {
+      options.catppuccin.yourport = catppuccinLib.mkCatppuccinOption {
+        name = "yourport";
+        accentSupport = true; # include if the upstream theme supports accents
+      };
+
+      config = lib.mkIf cfg.enable {
+        # Apply the theme to the program here
+      };
+    }
+    ```
+  </Step>
+
+  <Step title="Register the module in all-modules.nix">
+    Open `modules/home-manager/all-modules.nix` (or `modules/nixos/all-modules.nix`) and add an import for your new file. This ensures the module is loaded automatically when users import the catppuccin home-manager or NixOS module.
+
+    ```nix modules/home-manager/all-modules.nix
+    [
+      # keep-sorted start
+      ./bat.nix
+      ./yourport.nix  # add your file here
+      # keep-sorted end
+    ]
+    ```
+  </Step>
+
+  <Step title="Generate or write the package expression">
+    Ports need a derivation that downloads and builds the upstream theme files. Most ports can be auto-generated from the Catppuccin upstream sources using the `paws.py` script in the `pkgs/` directory:
+
+    ```bash
+    ./pkgs/paws.py yourport_name
+    ```
+
+    If your port requires a custom build step (for example, it needs to compile assets or apply patches), write a custom expression using `buildCatppuccinPort` instead:
+
+    ```nix pkgs/yourport.nix
+    { buildCatppuccinPort }:
+
+    buildCatppuccinPort {
+      pname = "yourport";
+      # ... additional build inputs and phases
+    }
+    ```
+  </Step>
+
+  <Step title="Add tests">
+    Add a test configuration in `modules/tests/` to verify that your module evaluates without errors. Tests run automatically in CI against all supported nixpkgs versions.
+
+    ```nix modules/tests/yourport.nix
+    {
+      catppuccin.yourport.enable = true;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Commit message format
+
+This repository uses [Conventional Commits](https://www.conventionalcommits.org). All commit headers must be lowercase.
+
+Commits that add a new port must follow this format:
+
+```
+feat(<nixos or home-manager>): add support for <port>
+```
+
+For example:
+
+```
+feat(home-manager): add support for ghostty
+feat(nixos): add support for grub
+```
+
+Most commits should include a body that briefly describes the motivation and content of the change.
+
+### Commit types
+
+| Type | When to use |
+|---|---|
+| `feat` | A code change that modifies the public API |
+| `fix` | A bug fix that does not modify the public API |
+| `refactor` | A code change that does not change behavior |
+| `style` | A style fix or change |
+| `docs` | Any change to documentation |
+| `ci` | Any change to CI files |
+| `revert` | A revert commit (include `Refs:` footer with short hashes) |
+| `chore` | Catch-all type |
+
+### Commit scopes
+
+Use the port name, `nixos`, `home-manager`, `modules`, `pkgs`, or `tests` as the scope. Omit the scope if none of these apply.
+
+### Breaking changes
+
+Mark breaking commits with `!` after the type and include a `BREAKING CHANGE:` footer. The `!` suffix makes breaking commits visible in the log, while the footer provides a full description for the changelog generator.
+
+```
+feat(modules)!: drop support for nixpkgs 24.11
+
+BREAKING CHANGE: nixpkgs 24.11 is no longer supported. Users must upgrade
+to nixpkgs 25.05 or later.
+```
+
+## For maintainers
+
+### Merging pull requests
+
+Use squash merges when reasonable. They avoid polluting the log with merge commits, and unlike rebase merges, they list the original author as the committer.
+
+### Creating releases
+
+catppuccin/nix releases track NixOS stable releases. The `main` branch supports unstable, and each `release-YY.MM` branch matches the corresponding NixOS stable release.
+
+Tags are created on each new stable branch-off in the format `vYY.MM`. To generate a changelog and create a release:
+
+```bash
+VERSION="25.11"
+TAG="v${VERSION}"
+git switch "release-${VERSION}"
+git-cliff --github-token "$(gh auth token)" --prepend CHANGELOG.md --tag "$TAG" --unreleased
+```
+
+<Warning>
+  Tags must always be created from the corresponding `release-YY.MM` branch, not from `main`. A release created from the wrong branch will reference the wrong set of changes.
+</Warning>
+
+After tagging, create a GitHub release from the new tag and paste the generated changelog entry.

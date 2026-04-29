@@ -1,0 +1,177 @@
+---
+title: "NixOS module for system-wide Catppuccin themes"
+description: "Apply Catppuccin themes system-wide in NixOS — bootloaders, display managers, GTK, TTY, and more — with declarative NixOS module options."
+---
+
+The NixOS module handles system-level Catppuccin theming: components that run before a user session starts (bootloaders, display managers), system-wide GTK settings, and other services managed by NixOS rather than home-manager. It complements the home-manager module, which covers user-space applications.
+
+## Importing the module
+
+<Tabs>
+  <Tab title="Flakes">
+    Import `catppuccin.nixosModules.catppuccin` in your NixOS configuration:
+
+    ```nix flake.nix
+    {
+      inputs = {
+        nixpkgs.url = "nixpkgs/nixos-unstable";
+        catppuccin.url = "github:catppuccin/nix";
+      };
+
+      outputs = { nixpkgs, catppuccin, ... }: {
+        nixosConfigurations.my-pc = nixpkgs.lib.nixosSystem {
+          modules = [
+            ./configuration.nix
+            catppuccin.nixosModules.catppuccin
+          ];
+        };
+      };
+    }
+    ```
+  </Tab>
+  <Tab title="Without flakes">
+    Import the module by path using `npins`. See [stable Nix setup](/getting-started/stable-nix) for full instructions.
+
+    ```nix configuration.nix
+    let
+      sources = import ./npins;
+    in
+    {
+      imports = [
+        (sources.catppuccin + "/modules/nixos")
+      ];
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Global options
+
+Like the home-manager module, the NixOS module exposes top-level `catppuccin.enable`, `catppuccin.flavor`, and `catppuccin.accent` options. Setting `catppuccin.enable = true` automatically enables every supported NixOS component that is also enabled in your system configuration.
+
+```nix configuration.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+  };
+}
+```
+
+## Supported NixOS modules
+
+<AccordionGroup>
+  <Accordion title="cursors">
+    Sets the system-wide cursor theme to the Catppuccin cursor pack.
+
+    **Option key:** `catppuccin.cursors`
+  </Accordion>
+  <Accordion title="fcitx5">
+    Themes the [Fcitx5](https://github.com/fcitx/fcitx5) input method framework.
+
+    **Option key:** `catppuccin.fcitx5`
+  </Accordion>
+  <Accordion title="gitea / forgejo">
+    Applies a Catppuccin theme to a self-hosted [Gitea](https://gitea.io) or [Forgejo](https://forgejo.org) instance. Both forge types are supported through separate option keys.
+
+    **Option keys:** `catppuccin.gitea` / `catppuccin.forgejo`
+  </Accordion>
+  <Accordion title="grub">
+    Installs a Catppuccin theme for the GRUB bootloader, including a matching font and splash image.
+
+    **Option key:** `catppuccin.grub`
+  </Accordion>
+  <Accordion title="gtk">
+    Sets the system-wide GTK theme to Catppuccin, affecting all GTK applications.
+
+    **Option key:** `catppuccin.gtk`
+  </Accordion>
+  <Accordion title="limine">
+    Themes the [Limine](https://limine-bootloader.org) bootloader.
+
+    **Option key:** `catppuccin.limine`
+  </Accordion>
+  <Accordion title="plymouth">
+    Applies a Catppuccin theme to the [Plymouth](https://www.freedesktop.org/wiki/Software/Plymouth) boot splash screen.
+
+    **Option key:** `catppuccin.plymouth`
+  </Accordion>
+  <Accordion title="sddm">
+    Themes the [SDDM](https://github.com/sddm/sddm) display manager login screen. Supports accent colors, custom fonts, background images, clock visibility, and user icons. Requires the Qt 6 version of SDDM (`pkgs.kdePackages.sddm`).
+
+    **Option key:** `catppuccin.sddm`
+  </Accordion>
+  <Accordion title="tty">
+    Sets Catppuccin colors in the Linux virtual console (TTY).
+
+    **Option key:** `catppuccin.tty`
+  </Accordion>
+</AccordionGroup>
+
+## Configuration examples
+
+### GRUB
+
+The GRUB module automatically sets `boot.loader.grub.theme`, `boot.loader.grub.font`, and `boot.loader.grub.splashImage` to the matching Catppuccin theme assets:
+
+```nix configuration.nix
+{
+  boot.loader.grub.enable = true;
+
+  catppuccin.grub = {
+    enable = true;
+    flavor = "mocha";
+  };
+}
+```
+
+### SDDM
+
+The SDDM module has additional options for the login screen appearance. It only activates when `services.displayManager.sddm.enable` is also `true`, and it defaults to asserting that the Qt 6 SDDM package is in use.
+
+```nix configuration.nix
+{
+  services.displayManager.sddm = {
+    enable = true;
+    package = pkgs.kdePackages.sddm;
+  };
+
+  catppuccin.sddm = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+    fontSize = "9";
+    loginBackground = true;
+  };
+}
+```
+
+<Warning>
+  SDDM theming requires the Qt 6 version of SDDM. If you are using a custom package override, set `catppuccin.sddm.assertQt6Sddm = false` to skip the check.
+</Warning>
+
+## NixOS vs. home-manager
+
+| Concern | NixOS module | Home Manager module |
+|---------|-------------|---------------------|
+| Scope | System-wide, all users | Per-user |
+| Bootloaders (GRUB, Limine) | Yes | No |
+| Display manager (SDDM) | Yes | No |
+| Terminal emulators | No | Yes |
+| Editors | No | Yes |
+| GTK | Yes (system default) | Yes (per-user override) |
+| Cursors | Yes (system default) | Yes (per-user override) |
+
+Both modules can be used together. When both define GTK or cursor settings, the home-manager value takes precedence for the individual user.
+
+## See also
+
+<CardGroup cols={2}>
+  <Card title="Home Manager module" icon="house" href="/modules/home-manager">
+    Per-user theming for terminals, editors, and user-space apps.
+  </Card>
+  <Card title="Supported programs" icon="grid" href="/modules/supported-programs">
+    Full list of every supported program across both modules.
+  </Card>
+</CardGroup>

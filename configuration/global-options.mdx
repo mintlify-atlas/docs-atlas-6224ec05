@@ -1,0 +1,72 @@
+---
+title: "Global Catppuccin options for NixOS and home-manager"
+description: "Configure flavor, accent, binary cache, and more at the top level so every enabled Catppuccin module inherits the same settings automatically."
+---
+
+Global options live under the `catppuccin` attribute set and apply across every module you have enabled. Set them once in your NixOS or home-manager configuration and all supported programs will pick them up — no per-program repetition required.
+
+<Note>
+  Individual program options such as `catppuccin.bat.flavor` always take precedence over the global values. Use per-program overrides when you need one application to differ from the rest of your setup.
+</Note>
+
+## Options
+
+<ParamField path="catppuccin.enable" type="boolean" default="false">
+  Enable the Catppuccin theme globally. When set to `true`, every supported module that respects `useGlobalEnable` (the default for all built-in modules) will be themed automatically. Set to `false` to opt programs in individually.
+</ParamField>
+
+<ParamField path="catppuccin.flavor" type="string" default="mocha">
+  The global flavor applied to all enabled modules. Must be one of:
+
+  - `"latte"` — light theme
+  - `"frappe"` — medium-dark theme
+  - `"macchiato"` — dark theme
+  - `"mocha"` — darkest theme
+
+  See [Flavors and accents](/configuration/flavors-and-accents) for full descriptions.
+</ParamField>
+
+<ParamField path="catppuccin.accent" type="string" default="mauve">
+  The global accent color applied to modules that support accent selection. Must be one of:
+  `"blue"`, `"flamingo"`, `"green"`, `"lavender"`, `"maroon"`, `"mauve"`, `"peach"`, `"pink"`, `"red"`, `"rosewater"`, `"sapphire"`, `"sky"`, `"teal"`, `"yellow"`.
+
+  See [Flavors and accents](/configuration/flavors-and-accents) for the full color list.
+</ParamField>
+
+<ParamField path="catppuccin.sources" type="attrs">
+  An attribute set of port source derivations used across all modules. Defaults to the bundled sources from the catppuccin/nix release you are using. Override individual entries to point modules at a custom or newer port source without replacing all other sources — the option uses `lib.recursiveUpdate` under the hood so unset keys keep their defaults.
+</ParamField>
+
+<ParamField path="catppuccin.cache.enable" type="boolean" default="false">
+  Enable the Catppuccin binary cache via Cachix. When `true`, the substituter `https://catppuccin.cachix.org` and its trusted public key are added to `nix.settings`, allowing Nix to fetch pre-built theme derivations instead of building them locally. See [Binary cache](/configuration/binary-cache) for details and manual setup instructions.
+</ParamField>
+
+<ParamField path="catppuccin.enableReleaseCheck" type="boolean" default="true">
+  Controls the behavior of the minimum supported version check for Nixpkgs, NixOS, or home-manager. When `true` (the default), a soft **warning** is emitted at evaluation time if your release is below the minimum supported version. When set to `false`, the check becomes a hard **assertion** that fails evaluation entirely — useful in CI where you want strict enforcement rather than a soft warning.
+</ParamField>
+
+## Basic usage example
+
+```nix home.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "macchiato";
+    accent = "lavender";
+  };
+}
+```
+
+To override the flavor for a single program while keeping the global setting for everything else:
+
+```nix home.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+  };
+
+  catppuccin.fish.flavor = "latte";
+}
+```

@@ -1,0 +1,86 @@
+{
+  "projectType": "infrastructure",
+  "projectName": "Catppuccin for Nix",
+  "projectDescription": "A soothing pastel theme for NixOS and home-manager, providing Catppuccin flavors and accents across 80+ applications via Nix modules.",
+  "theme": "aspen",
+  "primaryColor": "#7ec0de",
+  "lightColor": "#dcaea4",
+  "darkColor": "#26273d",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started/flakes",
+              "getting-started/stable-nix"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/global-options",
+              "configuration/flavors-and-accents",
+              "configuration/binary-cache"
+            ]
+          },
+          {
+            "group": "Modules",
+            "pages": [
+              "modules/home-manager",
+              "modules/nixos",
+              "modules/supported-programs"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/upgrading",
+              "guides/faq",
+              "guides/contributing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Releases",
+            "pages": [
+              "changelog/latest",
+              "changelog/archive"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "NixOS module for system-wide Catppuccin theming",
+    "Home Manager module for per-user application theming",
+    "80+ supported applications including terminals, editors, browsers, and DE components",
+    "Four Catppuccin flavors: Latte, Frappé, Macchiato, Mocha",
+    "14 accent color options",
+    "Global enable/flavor/accent options for one-line theming",
+    "Binary cache via Cachix for faster builds",
+    "Supports both NixOS flakes and stable Nix (npins/channels)",
+    "Versioned releases matching NixOS stable branches"
+  ],
+  "publicApiSurface": [
+    "catppuccin.enable",
+    "catppuccin.flavor",
+    "catppuccin.accent",
+    "catppuccin.cache.enable",
+    "catppuccin.sources",
+    "catppuccin.<program>.enable",
+    "catppuccin.<program>.flavor",
+    "catppuccin.<program>.accent",
+    "flake output: nixosModules.catppuccin",
+    "flake output: homeModules.catppuccin",
+    "flake output: packages.<system>.whiskers"
+  ]
+}

@@ -1,0 +1,273 @@
+---
+title: "catppuccin/nix release history and changelog archive"
+description: "Browse all catppuccin/nix releases prior to 25.11 — breaking changes, new program support, bug fixes, and first-time contributors for each version."
+---
+
+This page archives all catppuccin/nix releases older than the current stable release. Each entry summarizes the breaking changes, new features, bug fixes, and first-time contributors for that version. For the latest release notes, see [what's new in 25.11](/changelog/latest). All releases are also available on the [GitHub releases page](https://github.com/catppuccin/nix/releases).
+
+<AccordionGroup>
+
+  <Accordion title="25.05 — August 1, 2025">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v25.05)
+
+    <Warning>
+      **Breaking changes in 25.05:**
+
+      - **modules**: nixpkgs 24.11 support dropped — [@getchoo](https://github.com/getchoo)
+      - **home-manager/gtk**: the GTK home-manager module has been removed — [@getchoo](https://github.com/getchoo)
+    </Warning>
+
+    ### New features
+
+    **Home-manager additions:**
+    - **fcitx5**: add `enableRounded` option — [@isabelroses](https://github.com/isabelroses)
+    - **wlogout**: new module — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **chromium and chromium-based browsers** — [@HeitorAugustoLN](https://github.com/HeitorAugustoLN)
+    - **ghostty** — [@natecox](https://github.com/natecox)
+    - **lsd** — [@mariovagomarzal](https://github.com/mariovagomarzal)
+    - **thunderbird** — [@nim65s](https://github.com/nim65s)
+    - **nushell** — [@isabelroses](https://github.com/isabelroses)
+    - **vscode** — [@getchoo](https://github.com/getchoo)
+    - **wezterm** — [@taranarmo](https://github.com/taranarmo)
+    - **swaync** — [@Lichthagel](https://github.com/Lichthagel)
+    - **qutebrowser** — [@fmway](https://github.com/fmway)
+    - **sioyek** — [@n194](https://github.com/n194)
+    - **atuin** — [@isabelroses](https://github.com/isabelroses)
+    - **firefox-based browsers** — [@different-name](https://github.com/different-name)
+    - **xfce4-terminal** — [@different-name](https://github.com/different-name)
+    - **element-desktop** — [@SchweGELBin](https://github.com/SchweGELBin)
+    - **vesktop** — [@SchweGELBin](https://github.com/SchweGELBin)
+    - **mangohud** — [@SchweGELBin](https://github.com/SchweGELBin)
+    - **hyprlock**: allow using default config for port — [@getchoo](https://github.com/getchoo)
+    - **neovim**: add option for custom settings — [@toodeluna](https://github.com/toodeluna)
+    - **vscode**: allow configuration of build — [@isabelroses](https://github.com/isabelroses)
+    - **vscode**: add per-profile config support — [@different-name](https://github.com/different-name)
+    - **vscode-icons**: new module — [@isabelroses](https://github.com/isabelroses)
+    - **zed**: accent support — [@isabelroses](https://github.com/isabelroses)
+    - **zed-editor**: icon support — [@42willow](https://github.com/42willow)
+    - **firefox**: enable 'default' profile by default — [@different-name](https://github.com/different-name)
+    - **firefox**: use options submodule to apply configuration — [@different-name](https://github.com/different-name)
+
+    **NixOS additions:**
+    - **gitea/forgejo** support — [@Lichthagel](https://github.com/Lichthagel)
+    - **Limine** bootloader support — [@dinckelman](https://github.com/dinckelman)
+
+    **Modules:**
+    - Use package set for port sources — [@getchoo](https://github.com/getchoo)
+    - Global cachix option — [@isabelroses](https://github.com/isabelroses)
+
+    ### Bug fixes
+
+    - **catwalk**: enable `useFetchCargoVendor` — [@isabelroses](https://github.com/isabelroses)
+    - **gitea**: controlled by enable [#588](https://github.com/catppuccin/nix/issues/588) — [@luochen1990](https://github.com/luochen1990)
+    - **home-manager/alacritty**: remove the `general` setting option — [@mariovagomarzal](https://github.com/mariovagomarzal)
+    - **home-manager/fcitx5**: adjust source — [@isabelroses](https://github.com/isabelroses)
+    - **home-manager/fcitx5**: support new enable option — [@brian14708](https://github.com/brian14708)
+    - **home-manager/firefox**: set default profile safely — [@different-name](https://github.com/different-name)
+    - **home-manager/firefox**: only apply to profiles specified — [@getchoo](https://github.com/getchoo)
+    - **home-manager/gtk**: pass flavor and not variant — [@isabelroses](https://github.com/isabelroses)
+    - **home-manager/mako**: use settings instead of extraConfig — [@MisileLab](https://github.com/MisileLab)
+    - **home-manager/rofi**: update to use upstream overhaul — [@isabelroses](https://github.com/isabelroses)
+    - **home-manager/zed**: correctly apply italics — [@getchoo](https://github.com/getchoo)
+    - **home-manager/zed**: correctly enable & select accent — [@isabelroses](https://github.com/isabelroses)
+    - **lib**: set `defaultText` for flavor and accent for `mkCatppuccinOption` — [@isabelroses](https://github.com/isabelroses)
+    - **mako**: use theme directly — [@oliviafloof](https://github.com/oliviafloof)
+    - **mako**: deprecated settings.criteria — [@brian14708](https://github.com/brian14708)
+    - **nixos/gitea**: copy files for v12 forgejo — [@isabelroses](https://github.com/isabelroses)
+    - **paws**: use hash instead of narHash — [@isabelroses](https://github.com/isabelroses)
+    - **pkgs/nvim**: copy overrides from nixpkgs — [@w-lfchen](https://github.com/w-lfchen)
+    - **pkgs/paws**: set timezone to UTC for fetcher — [@isabelroses](https://github.com/isabelroses)
+    - **whiskers**: enable `useFetchCargoVendor` — [@PerchunPak](https://github.com/PerchunPak)
+    - **yazi**: update repository source — [@isabelroses](https://github.com/isabelroses)
+    - Use correct nixfmt package — [@getchoo](https://github.com/getchoo)
+    - `useFetchCargoVendor` is non-optional and enabled by default as of 25.05 — [@Safenein](https://github.com/Safenein)
+
+    ### New contributors
+
+    [@HeitorAugustoLN](https://github.com/HeitorAugustoLN) · [@MisileLab](https://github.com/MisileLab) · [@Safenein](https://github.com/Safenein) · [@TheJolman](https://github.com/TheJolman) · [@Yakkhini](https://github.com/Yakkhini) · [@asymmetric](https://github.com/asymmetric) · [@awwpotato](https://github.com/awwpotato) · [@brian14708](https://github.com/brian14708) · [@different-name](https://github.com/different-name) · [@dinckelman](https://github.com/dinckelman) · [@fmway](https://github.com/fmway) · [@frahz](https://github.com/frahz) · [@gepbird](https://github.com/gepbird) · [@karitham](https://github.com/karitham) · [@khaneliman](https://github.com/khaneliman) · [@kittywitch](https://github.com/kittywitch) · [@luochen1990](https://github.com/luochen1990) · [@mariovagomarzal](https://github.com/mariovagomarzal) · [@n194](https://github.com/n194) · [@natecox](https://github.com/natecox) · [@nim65s](https://github.com/nim65s) · [@taranarmo](https://github.com/taranarmo) · [@toodeluna](https://github.com/toodeluna)
+
+  </Accordion>
+
+  <Accordion title="v1.2.1 — December 20, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.2.1)
+
+    A patch release with a single targeted fix.
+
+    ### Bug fixes
+
+    - **home-manager/zed**: use correct names — [@isabelroses](https://github.com/isabelroses)
+
+  </Accordion>
+
+  <Accordion title="v1.2.0 — December 20, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.2.0)
+
+    This release was intended to be the final release before 2.0.0. In preparation for the next major release, modules were moved to a standard `catppuccin` namespace — for example, `programs.bat.catppuccin.enable` became `catppuccin.bat.enable`. Aliases to the old options were kept for backwards compatibility.
+
+    <Warning>
+      The old `programs.<program>.catppuccin.*` option aliases **will be removed in 2.0.0**. Migrate to the `catppuccin.<program>.*` namespace now to avoid breakage on the next major release.
+    </Warning>
+
+    ### New features
+
+    - **home-manager/micro**: add transparent option — [@henrisota](https://github.com/henrisota)
+    - **home-manager**: add support for zed-editor — [@isabelroses](https://github.com/isabelroses)
+    - **modules**: move to `catppuccin` namespace — [@isabelroses](https://github.com/isabelroses)
+
+    ### Documentation
+
+    - Fully document the nix library — [@getchoo](https://github.com/getchoo)
+
+  </Accordion>
+
+  <Accordion title="v1.1.1 — December 12, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.1.1)
+
+    ### Bug fixes
+
+    - Fix eval on 25.05 — [@PerchunPak](https://github.com/PerchunPak)
+
+    ### Documentation
+
+    - Fix typo `catppucin` → `catppuccin` in README — [@42willow](https://github.com/42willow)
+    - Use nuscht search for options — [@getchoo](https://github.com/getchoo)
+    - Add nicer redirects — [@getchoo](https://github.com/getchoo)
+    - Use git-cliff for release changelogs — [@getchoo](https://github.com/getchoo)
+
+  </Accordion>
+
+  <Accordion title="v1.1.0 — November 8, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.1.0)
+
+    ### New features
+
+    **Home-manager additions:**
+    - **fuzzel** — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **spotify-player** — [@w-lfchen](https://github.com/w-lfchen)
+    - **hyprlock** — [@42willow](https://github.com/42willow)
+    - **freetube** — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **obs-studio** — [@arminius-smh](https://github.com/arminius-smh)
+    - **aerc** — [@benjamb](https://github.com/benjamb)
+    - **yazi**: update for accent support — [@uncenter](https://github.com/uncenter)
+    - **fcitx5**: add accent support — [@arminius-smh](https://github.com/arminius-smh)
+    - **fzf**: add accent support — [@ryanccn](https://github.com/ryanccn)
+    - **mako**: add accent color support — [@SchweGELBin](https://github.com/SchweGELBin)
+    - **mpv**: add support for uosc — [@olifloof](https://github.com/olifloof)
+
+    **NixOS additions:**
+    - **fcitx5** support — [@Zh40Le1ZOOB](https://github.com/Zh40Le1ZOOB)
+
+    ### Bug fixes
+
+    - **home-manager/dunst**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **home-manager/foot**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **home-manager/gtk**: support all tweaks — [@isabelroses](https://github.com/isabelroses)
+    - **home-manager/hyprland**: inherit cursor size, unset hyprcursor env vars — [@Weathercold](https://github.com/Weathercold)
+    - **home-manager/hyprland**: allow merging `sources` option — [@zspher](https://github.com/zspher)
+    - **home-manager/hyprland**: import accents from file — [@Weathercold](https://github.com/Weathercold)
+    - **home-manager/k9s**: support darwin without XDG — [@alejandro-angulo](https://github.com/alejandro-angulo)
+    - **home-manager/kitty**: use new `themeFile` option on 24.11 — [@olifloof](https://github.com/olifloof)
+    - **home-manager/kvantum**: don't uppercase accents and flavors in override — [@ryand56](https://github.com/ryand56)
+    - **home-manager/lazygit**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **home-manager/lazygit**: support darwin without XDG — [@alejandro-angulo](https://github.com/alejandro-angulo)
+    - **home-manager/mpv**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **home-manager/tofi**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **home-manager/zathura**: avoid IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+
+    ### Documentation
+
+    - Add IFD FAQ — [@vdbe](https://github.com/vdbe)
+    - Remove kitty from README's IFD FAQ — [@vdbe](https://github.com/vdbe)
+    - Fix invalid link — [@somerand0mcat](https://github.com/somerand0mcat)
+
+    ### New contributors
+
+    [@42willow](https://github.com/42willow) · [@SchweGELBin](https://github.com/SchweGELBin) · [@Zh40Le1ZOOB](https://github.com/Zh40Le1ZOOB) · [@alejandro-angulo](https://github.com/alejandro-angulo) · [@arminius-smh](https://github.com/arminius-smh) · [@benjamb](https://github.com/benjamb) · [@ryand56](https://github.com/ryand56) · [@somerand0mcat](https://github.com/somerand0mcat) · [@w-lfchen](https://github.com/w-lfchen)
+
+  </Accordion>
+
+  <Accordion title="v1.0.2 — July 2, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.0.2)
+
+    ### Bug fixes
+
+    - **home-manager/cursors**: exclude from `catppuccin.enable` — [@getchoo](https://github.com/getchoo)
+
+    ### Reverted
+
+    - **gtk**: revert "don't replace `normal` tweak with `default`" — [@isabelroses](https://github.com/isabelroses)
+
+  </Accordion>
+
+  <Accordion title="v1.0.1 — June 30, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.0.1)
+
+    ### Bug fixes
+
+    - **home-manager/gtk**: replace `normal` tweak with `default` — [@isabelroses](https://github.com/isabelroses)
+
+    ### Documentation
+
+    - Add v1.0.0 changelog to website — [@getchoo](https://github.com/getchoo)
+    - Symlink site changelog — [@getchoo](https://github.com/getchoo)
+
+  </Accordion>
+
+  <Accordion title="v1.0.0 — June 29, 2024">
+
+    [View on GitHub](https://github.com/catppuccin/nix/releases/tag/v1.0.0)
+
+    The first stable major release of catppuccin/nix, introducing full NixOS and home-manager module support with a large set of supported programs.
+
+    <Warning>
+      **Breaking changes in v1.0.0:**
+
+      - **home-manager**: global cursor support added (may affect existing cursor config) — [@Weathercold](https://github.com/Weathercold)
+      - **modules**: auto import modules & improve passing of arguments — [@getchoo](https://github.com/getchoo)
+      - **modules**: use flavor and accent defaults from org — [@uncenter](https://github.com/uncenter)
+      - **modules**: rename `flavour` to `flavor` — [@getchoo](https://github.com/getchoo)
+      - **modules**: minimum supported release bumped to nixpkgs 24.05 — [@getchoo](https://github.com/getchoo)
+      - Switch to NixOS/HM modules — [@Stonks3141](https://github.com/Stonks3141)
+      - Move docs to website — [@getchoo](https://github.com/getchoo)
+    </Warning>
+
+    ### New features
+
+    **Home-manager additions:**
+    kitty, alacritty, btop, tmux, sway, neovim, fish, mako, hyprland, zathura, delta, swaylock, imv, gitui, fzf, yazi, k9s, rio, cava, foot, fcitx5, mpv, skim, zellij, tofi, gh-dash, waybar, zsh-syntax-highlighting, rofi, dunst, starship, micro, kvantum, newsboat
+
+    Notable options added: `extraConfig` for tmux, `gnomeShellTheme` for gtk, global cursor support, dark/light accent for gtk cursors, hyprcursor support, gtk icon theme, transparent background for cava, `apply` option for fcitx5.
+
+    **NixOS additions:**
+    - **grub** bootloader theming — [@getchoo](https://github.com/getchoo)
+    - **console** theming — [@Anomalocaridid](https://github.com/Anomalocaridid)
+    - **sddm** display manager — [@isabelroses](https://github.com/isabelroses)
+    - **plymouth** boot splash — [@Weathercold](https://github.com/Weathercold)
+    - Global `accent` option — [@Weathercold](https://github.com/Weathercold)
+
+    **Modules:**
+    - helix, bottom, polybar, lazygit support
+    - Global `enable` option — [@drupol](https://github.com/drupol)
+    - `catppuccin.sources` option — [@getchoo](https://github.com/getchoo)
+    - glamour support — [@ryanccn](https://github.com/ryanccn)
+    - Support for nixos & home-manager stable branches
+    - flake-compat support
+
+    ### Bug fixes
+
+    A large number of correctness fixes across gtk, btop, rofi, lazygit, sway, kvantum, sddm, swaylock, bat, and more — too many to enumerate individually. See the [full v1.0.0 release](https://github.com/catppuccin/nix/releases/tag/v1.0.0) for the complete list.
+
+    ### New contributors
+
+    [@AdrienCos](https://github.com/AdrienCos) · [@Anomalocaridid](https://github.com/Anomalocaridid) · [@EnzioKam](https://github.com/EnzioKam) · [@Hamish-McLean](https://github.com/Hamish-McLean) · [@Liassica](https://github.com/Liassica) · [@Lichthagel](https://github.com/Lichthagel) · [@PerchunPak](https://github.com/PerchunPak) · [@Scrumplex](https://github.com/Scrumplex) · [@Weathercold](https://github.com/Weathercold) · [@XYenon](https://github.com/XYenon) · [@Xelden](https://github.com/Xelden) · [@aloop](https://github.com/aloop) · [@bjw-s](https://github.com/bjw-s) · [@c-leri](https://github.com/c-leri) · [@drupol](https://github.com/drupol) · [@eljamm](https://github.com/eljamm) · [@getchoo](https://github.com/getchoo) · [@henrisota](https://github.com/henrisota) · [@isabelroses](https://github.com/isabelroses) · [@michaelBelsanti](https://github.com/michaelBelsanti) · [@olifloof](https://github.com/olifloof) · [@pluiedev](https://github.com/pluiedev) · [@ryanccn](https://github.com/ryanccn) · [@selfuryon](https://github.com/selfuryon) · [@sgoudham](https://github.com/sgoudham) · [@uncenter](https://github.com/uncenter) · [@vdbe](https://github.com/vdbe) · [@vgskye](https://github.com/vgskye) · [@zspher](https://github.com/zspher)
+
+  </Accordion>
+
+</AccordionGroup>

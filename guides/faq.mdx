@@ -1,0 +1,133 @@
+---
+title: "Frequently asked questions about catppuccin/nix modules"
+description: "Answers to the most common questions about supported programs, global enable options, NixOS versions, IFD errors, and standalone home-manager setups."
+---
+
+This page collects answers to questions that come up regularly when using catppuccin/nix. If your question is not covered here, check the [GitHub issues](https://github.com/catppuccin/nix/issues) or open a new one.
+
+<AccordionGroup>
+  <Accordion title="How do I know what programs are supported?">
+    The full list of supported programs is available on the [supported programs](/modules/supported-programs) page.
+
+    You can also browse the auto-generated option reference directly:
+
+    - [home-manager modules](https://nix.catppuccin.com/options/main/home/catppuccin/)
+    - [NixOS modules](https://nix.catppuccin.com/options/main/nixos/catppuccin/)
+  </Accordion>
+
+  <Accordion title="How do I set catppuccin.enable for everything I use?">
+    Both the home-manager and NixOS modules expose a top-level `catppuccin.enable` option that acts as a global default. Setting it to `true` enables theming for every supported program you have configured.
+
+    In your home-manager configuration:
+
+    ```nix
+    {
+      catppuccin.enable = true;
+      catppuccin.flavor = "mocha";
+    }
+    ```
+
+    In your NixOS configuration:
+
+    ```nix
+    {
+      catppuccin.enable = true;
+      catppuccin.flavor = "mocha";
+    }
+    ```
+
+    Individual programs can still override the global setting by setting their own `catppuccin.enable` option explicitly. See the full option reference for [home-manager](https://nix.catppuccin.com/options/main/home/catppuccin/#catppuccin-enable) and [NixOS](https://nix.catppuccin.com/options/main/nixos/catppuccin/#catppuccin-enable).
+  </Accordion>
+
+  <Accordion title="What versions of NixOS and home-manager are supported?">
+    catppuccin/nix supports NixOS unstable and the current stable release. This is provided through two branches:
+
+    - `main`: tracks `nixos-unstable`
+    - `release-25.11`: tracks NixOS 25.11 (current stable)
+
+    When NixOS ships a new stable release, a new `release-YY.MM` branch is created and the oldest supported stable branch is dropped. See [Upgrading catppuccin/nix](/guides/upgrading) for instructions on switching branches.
+  </Accordion>
+
+  <Accordion title="How do I fix the error about allow-import-from-derivation being disabled?">
+    Some ports need to read or transform remote resources at evaluation time, which triggers Nix's [import-from-derivation (IFD)](https://nix.dev/manual/nix/latest/language/import-from-derivation) mechanism. If your Nix configuration has IFD disabled (for example, via `allow-import-from-derivation = false` in `nix.conf`), evaluation will fail with a message like:
+
+    ```
+    error: ... during evaluation because the option 'allow-import-from-derivation' is disabled
+    ```
+
+    The catppuccin/nix team tracks which ports require IFD in [this GitHub issue](https://github.com/catppuccin/nix/issues/392). Work is ongoing to eliminate IFD from all modules. In the meantime, you can either:
+
+    - Enable IFD for your evaluation: set `allow-import-from-derivation = true` in `nix.conf` or pass `--allow-import-from-derivation` to the Nix command.
+    - Disable the specific port that requires IFD and configure it manually.
+  </Accordion>
+
+  <Accordion title="How do I fix the error about a required builder with features?">
+    This error is related to the same IFD issue described above. When IFD is disabled, Nix may also emit:
+
+    ```
+    error: a '...' with features {} is required to build '...'
+    ```
+
+    The fix is the same: either enable IFD or disable the affected port. Check [the tracking issue](https://github.com/catppuccin/nix/issues/392) to confirm which program is causing the problem.
+  </Accordion>
+
+  <Accordion title="Can I override the flavor or accent for a single program while using global settings?">
+    Yes. Each module's `catppuccin.flavor` and `catppuccin.accent` options default to the global `catppuccin.flavor` and `catppuccin.accent` values, but you can override them per program.
+
+    For example, to use `latte` (light) for `bat` while keeping `mocha` everywhere else:
+
+    ```nix
+    {
+      catppuccin.enable = true;
+      catppuccin.flavor = "mocha";
+
+      # Override for a single program
+      catppuccin.bat.flavor = "latte";
+    }
+    ```
+
+    The same pattern works for `catppuccin.accent`.
+  </Accordion>
+
+  <Accordion title="How do I use this with a standalone home-manager installation?">
+    If you use home-manager standalone (not as a NixOS module), add catppuccin/nix as a flake input and import the `homeModules.catppuccin` module in your home-manager configuration.
+
+    ```nix flake.nix
+    {
+      inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+        home-manager = {
+          url = "github:nix-community/home-manager";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        catppuccin.url = "github:catppuccin/nix";
+      };
+
+      outputs = { nixpkgs, home-manager, catppuccin, ... }: {
+        homeConfigurations."youruser" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          modules = [
+            catppuccin.homeModules.catppuccin
+            ./home.nix
+          ];
+        };
+      };
+    }
+    ```
+
+    Then in `home.nix`:
+
+    ```nix home.nix
+    {
+      catppuccin.enable = true;
+      catppuccin.flavor = "mocha";
+    }
+    ```
+
+    <Note>
+      For NixOS users, use `nixosModules.catppuccin` instead of `homeModules.catppuccin` and import it in your NixOS configuration. You can use both modules simultaneously to theme system-level and user-level programs independently.
+    </Note>
+  </Accordion>
+</AccordionGroup>

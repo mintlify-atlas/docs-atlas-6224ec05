@@ -1,0 +1,128 @@
+---
+title: "Set up Catppuccin for Nix without Flakes"
+description: "Install catppuccin/nix in a stable Nix configuration using npins for pinned dependencies or Nix channels for a simpler, less reproducible setup."
+---
+
+If you are not using flakes, you have two options for adding `catppuccin/nix` to your configuration: **npins** for pinned, reproducible dependencies, or **Nix channels** for a simpler but less reproducible setup. Both methods give you access to the same NixOS and home-manager modules.
+
+## With npins
+
+[`npins`](https://github.com/andir/npins) pins external dependencies to exact revisions and stores them in your repository, giving you reproducible builds without flakes.
+
+Assuming you have followed the [npins getting started guide](https://github.com/andir/npins#getting-started), add `catppuccin/nix` as a pinned source:
+
+<Steps>
+  <Step title="Pin the catppuccin/nix source">
+    Run the appropriate command for your nixpkgs channel:
+
+    <Tabs>
+      <Tab title="Unstable">
+        ```bash
+        npins add --name catppuccin github catppuccin nix
+        ```
+      </Tab>
+      <Tab title="25.11">
+        ```bash
+        npins add --name catppuccin --branch release-25.11 github catppuccin nix
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Import the modules">
+    Reference the pinned source in your NixOS configuration:
+
+    ```nix configuration.nix
+    let
+      sources = import ./npins;
+    in
+    {
+      imports = [
+        (sources.catppuccin + "/modules/nixos")
+      ];
+
+      # if you use home-manager
+      home-manager.users.pepperjack = {
+        imports = [
+          (sources.catppuccin + "/modules/home-manager")
+        ];
+      };
+    }
+    ```
+
+    For a [standalone home-manager installation](https://nix-community.github.io/home-manager/index.html#sec-install-standalone), import only the home-manager module:
+
+    ```nix home.nix
+    let
+      sources = import ./npins;
+    in
+    {
+      imports = [
+        (sources.catppuccin + "/modules/home-manager")
+      ];
+
+      home.username = "pepperjack";
+      programs.home-manager.enable = true;
+    }
+    ```
+  </Step>
+</Steps>
+
+## With channels
+
+[Nix channels](https://nixos.org/manual/nix/stable/command-ref/nix-channel.html) let you add `catppuccin/nix` as a system channel. This is the simplest setup, but channel state is not tracked per-machine, so builds may not be reproducible across systems.
+
+<Steps>
+  <Step title="Add the channel">
+    Run the appropriate commands for your nixpkgs channel:
+
+    <Tabs>
+      <Tab title="Unstable">
+        ```bash
+        sudo nix-channel --add https://github.com/catppuccin/nix/archive/main.tar.gz catppuccin
+        sudo nix-channel --update
+        ```
+      </Tab>
+      <Tab title="25.11">
+        ```bash
+        sudo nix-channel --add https://github.com/catppuccin/nix/archive/release-25.11.tar.gz catppuccin
+        sudo nix-channel --update
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Import the modules">
+    Reference the channel in your NixOS configuration using angle-bracket syntax:
+
+    ```nix configuration.nix
+    {
+      imports = [
+        <catppuccin/modules/nixos>
+      ];
+
+      # if you use home-manager
+      home-manager.users.pepperjack = {
+        imports = [
+          <catppuccin/modules/home-manager>
+        ];
+      };
+    }
+    ```
+
+    For a [standalone home-manager installation](https://nix-community.github.io/home-manager/index.html#sec-install-standalone):
+
+    ```nix home.nix
+    {
+      imports = [
+        <catppuccin/modules/home-manager>
+      ];
+
+      home.username = "pepperjack";
+      programs.home-manager.enable = true;
+    }
+    ```
+  </Step>
+</Steps>
+
+With the modules imported, configure your theme using the [global options](/configuration/global-options).

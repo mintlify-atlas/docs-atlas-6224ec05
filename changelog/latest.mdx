@@ -1,0 +1,91 @@
+---
+title: "What's new in catppuccin/nix — 25.11 release notes"
+description: "catppuccin/nix 25.11 adds home-manager support for halloy, vivid, eza, and more, brings NixOS cursor theming, and drops nixpkgs 24.11 support."
+---
+
+The 25.11 release of catppuccin/nix landed on January 6, 2026, and includes new theming support for halloy, vivid, eza, television, anki, and more, as well as NixOS cursor and icon support. It also drops support for nixpkgs 24.11 and ships a wide range of bug fixes across existing modules. See the [full release on GitHub](https://github.com/catppuccin/nix/releases/tag/v25.11).
+
+## Breaking changes
+
+<Warning>
+  **nixpkgs 24.11 support dropped.** The `modules` component no longer supports nixpkgs 24.11. Upgrade to nixpkgs 25.05 or later before updating to this release. Contributed by [@getchoo](https://github.com/getchoo).
+</Warning>
+
+## New features
+
+### Home-manager additions
+
+<Check>
+  The following programs gained home-manager module support in this release:
+
+  - **halloy** — IRC client theming, by [@isabelroses](https://github.com/isabelroses)
+  - **vivid** — LS_COLORS generator theming, by [@Anomalocaridid](https://github.com/Anomalocaridid)
+  - **eza** — modern `ls` replacement theming, by [@ryanccn](https://github.com/ryanccn)
+  - **television** — fuzzy file finder theming, by [@isabelroses](https://github.com/isabelroses)
+  - **vicinae** — terminal color scheme support, by [@isabelroses](https://github.com/isabelroses)
+  - **anki** — flashcard app theming, by [@musjj](https://github.com/musjj)
+</Check>
+
+<Note>
+  **qutebrowser** gains a new `plainLook` option, contributed by [@SchweGELBin](https://github.com/SchweGELBin).
+</Note>
+
+### NixOS additions
+
+<Check>
+  NixOS now supports **cursor and icon theming** via the catppuccin module, contributed by [@musjj](https://github.com/musjj).
+</Check>
+
+### WezTerm
+
+<Note>
+  The WezTerm plugin now exposes `flavor` and `accent` as configurable plugin options, contributed by [@signegrau](https://github.com/signegrau).
+</Note>
+
+## Bug fixes
+
+The following bugs were fixed in this release:
+
+- **global**: switch to `extra-*` for cache settings — [@musjj](https://github.com/musjj)
+- **home-manager**: fix halloy import — [@isabelroses](https://github.com/isabelroses)
+- **home-manager/cava**: remove IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+- **home-manager/delta**: migrate to new options — [@alapshin](https://github.com/alapshin)
+- **home-manager/eza**: remove IFD — [@ryanccn](https://github.com/ryanccn)
+- **home-manager/eza**: only enable if eza is enabled in home-manager — [@SymphonySimper](https://github.com/SymphonySimper)
+- **home-manager/foot**: update port for v1.22.3 — [@aciceri](https://github.com/aciceri)
+- **home-manager/freetube**: fix theme setting formatting — [@Anomalocaridid](https://github.com/Anomalocaridid)
+- **home-manager/kvantum**: remove platform theme assertion — [@musjj](https://github.com/musjj)
+- **home-manager/mako**: remove IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+- **home-manager/sioyek**: remove IFD — [@Anomalocaridid](https://github.com/Anomalocaridid)
+- **home-manager/television**: fix installed-without-enable-option issue — [@isabelroses](https://github.com/isabelroses)
+- **nixos/gitea**: explicitly create directories with forge user/group — [@aveeryy](https://github.com/aveeryy)
+- **pkgs/buildcatppuccinport**: fix failing meta checks — [@KP64](https://github.com/KP64)
+- **vscode**: fix flaky builds — [@isabelroses](https://github.com/isabelroses)
+
+## Documentation updates
+
+- Update README website links — [@getchoo](https://github.com/getchoo)
+- Clean up docs and add release branch guides — [@getchoo](https://github.com/getchoo)
+- Add 25.05 changelog — [@getchoo](https://github.com/getchoo)
+- Theme code blocks — [@getchoo](https://github.com/getchoo)
+- Move most content from repo to site — [@getchoo](https://github.com/getchoo)
+- Update obsolete flake attribute for importing catppuccin — [@MonsterDruide1](https://github.com/MonsterDruide1)
+
+## New contributors
+
+Welcome to everyone making their first contribution in this release:
+
+- [@KP64](https://github.com/KP64) — [#789](https://github.com/catppuccin/nix/issues/789)
+- [@MonsterDruide1](https://github.com/MonsterDruide1) — [#710](https://github.com/catppuccin/nix/issues/710)
+- [@SymphonySimper](https://github.com/SymphonySimper) — [#775](https://github.com/catppuccin/nix/issues/775)
+- [@aciceri](https://github.com/aciceri) — [#622](https://github.com/catppuccin/nix/issues/622)
+- [@alapshin](https://github.com/alapshin) — [#755](https://github.com/catppuccin/nix/issues/755)
+- [@aveeryy](https://github.com/aveeryy) — [#763](https://github.com/catppuccin/nix/issues/763)
+- [@musjj](https://github.com/musjj) — [#790](https://github.com/catppuccin/nix/issues/790)
+- [@nickthegroot](https://github.com/nickthegroot) — [#797](https://github.com/catppuccin/nix/issues/797)
+- [@signegrau](https://github.com/signegrau) — [#714](https://github.com/catppuccin/nix/issues/714)
+- [@tomperr](https://github.com/tomperr) — [#799](https://github.com/catppuccin/nix/issues/799)
+
+---
+
+For older releases, see the [release archive](/changelog/archive).

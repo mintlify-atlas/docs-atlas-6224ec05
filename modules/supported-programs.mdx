@@ -1,0 +1,169 @@
+---
+title: "All programs supported by Catppuccin for Nix"
+description: "Browse every application supported by the Catppuccin for Nix home-manager and NixOS modules, organized by category with their option keys."
+---
+
+Catppuccin for Nix supports over 80 applications across the home-manager and NixOS modules. Each program has a dedicated module that wires up the correct theme files, plugin configuration, or service settings — all controlled through a consistent set of Nix options.
+
+## Home Manager programs
+
+These programs are available through the home-manager module. Import `catppuccin.homeModules.catppuccin` to use them. See the [home-manager module page](/modules/home-manager) for setup instructions.
+
+<AccordionGroup>
+  <Accordion title="Terminals">
+
+    | Program | Option key |
+    |---------|------------|
+    | Alacritty | `catppuccin.alacritty.enable` |
+    | Foot | `catppuccin.foot.enable` |
+    | Ghostty | `catppuccin.ghostty.enable` |
+    | Kitty | `catppuccin.kitty.enable` |
+    | Rio | `catppuccin.rio.enable` |
+    | WezTerm | `catppuccin.wezterm.enable` |
+    | XFCE4 Terminal | `catppuccin.xfce4-terminal.enable` |
+
+  </Accordion>
+  <Accordion title="Editors">
+
+    | Program | Option key |
+    |---------|------------|
+    | Helix | `catppuccin.helix.enable` |
+    | Micro | `catppuccin.micro.enable` |
+    | Neovim | `catppuccin.nvim.enable` |
+    | VSCode | `catppuccin.vscode.enable` |
+    | Zed | `catppuccin.zed.enable` |
+
+  </Accordion>
+  <Accordion title="Browsers">
+
+    | Program | Option key |
+    |---------|------------|
+    | Brave | `catppuccin.brave.enable` |
+    | Chromium | `catppuccin.chromium.enable` |
+    | Firefox | `catppuccin.firefox.enable` |
+    | Floorp | `catppuccin.floorp.enable` |
+    | LibreWolf | `catppuccin.librewolf.enable` |
+    | Qutebrowser | `catppuccin.qutebrowser.enable` |
+    | Vivaldi | `catppuccin.vivaldi.enable` |
+
+  </Accordion>
+  <Accordion title="Desktop environment">
+
+    | Program | Option key |
+    |---------|------------|
+    | Cursors | `catppuccin.cursors.enable` |
+    | Dunst | `catppuccin.dunst.enable` |
+    | Fcitx5 | `catppuccin.fcitx5.enable` |
+    | Fuzzel | `catppuccin.fuzzel.enable` |
+    | GTK | `catppuccin.gtk.enable` |
+    | Hyprland | `catppuccin.hyprland.enable` |
+    | Hyprlock | `catppuccin.hyprlock.enable` |
+    | Hyprtoolkit | `catppuccin.hyprtoolkit.enable` |
+    | IMV | `catppuccin.imv.enable` |
+    | Kvantum | `catppuccin.kvantum.enable` |
+    | Mako | `catppuccin.mako.enable` |
+    | Polybar | `catppuccin.polybar.enable` |
+    | Qt5ct | `catppuccin.qt5ct.enable` |
+    | Rofi | `catppuccin.rofi.enable` |
+    | Sway | `catppuccin.sway.enable` |
+    | Swaylock | `catppuccin.swaylock.enable` |
+    | SwayNC | `catppuccin.swaync.enable` |
+    | Tofi | `catppuccin.tofi.enable` |
+    | Waybar | `catppuccin.waybar.enable` |
+    | WLeave | `catppuccin.wleave.enable` |
+    | Wlogout | `catppuccin.wlogout.enable` |
+
+  </Accordion>
+  <Accordion title="Shells and prompts">
+
+    | Program | Option key |
+    |---------|------------|
+    | Fish | `catppuccin.fish.enable` |
+    | Nushell | `catppuccin.nushell.enable` |
+    | Starship | `catppuccin.starship.enable` |
+    | Zsh Syntax Highlighting | `catppuccin.zsh-syntax-highlighting.enable` |
+
+  </Accordion>
+  <Accordion title="CLI tools">
+
+    | Program | Option key |
+    |---------|------------|
+    | Aerc | `catppuccin.aerc.enable` |
+    | Atuin | `catppuccin.atuin.enable` |
+    | Bat | `catppuccin.bat.enable` |
+    | Bottom | `catppuccin.bottom.enable` |
+    | Broot | `catppuccin.broot.enable` |
+    | Btop | `catppuccin.btop.enable` |
+    | Cava | `catppuccin.cava.enable` |
+    | Delta | `catppuccin.delta.enable` |
+    | Eza | `catppuccin.eza.enable` |
+    | Fzf | `catppuccin.fzf.enable` |
+    | Gemini CLI | `catppuccin.gemini-cli.enable` |
+    | Gh-dash | `catppuccin.gh-dash.enable` |
+    | Gitui | `catppuccin.gitui.enable` |
+    | Glamour | `catppuccin.glamour.enable` |
+    | K9s | `catppuccin.k9s.enable` |
+    | Lazygit | `catppuccin.lazygit.enable` |
+    | LSD | `catppuccin.lsd.enable` |
+    | MangoHUD | `catppuccin.mangohud.enable` |
+    | MPV | `catppuccin.mpv.enable` |
+    | Newsboat | `catppuccin.newsboat.enable` |
+    | OpenCode | `catppuccin.opencode.enable` |
+    | Skim | `catppuccin.skim.enable` |
+    | Television | `catppuccin.television.enable` |
+    | Vivid | `catppuccin.vivid.enable` |
+    | Yazi | `catppuccin.yazi.enable` |
+    | Zathura | `catppuccin.zathura.enable` |
+    | Zellij | `catppuccin.zellij.enable` |
+
+  </Accordion>
+  <Accordion title="Applications">
+
+    | Program | Option key |
+    |---------|------------|
+    | Anki | `catppuccin.anki.enable` |
+    | Element Desktop | `catppuccin.element-desktop.enable` |
+    | FreeTube | `catppuccin.freetube.enable` |
+    | Halloy | `catppuccin.halloy.enable` |
+    | OBS | `catppuccin.obs.enable` |
+    | Sioyek | `catppuccin.sioyek.enable` |
+    | Spotify Player | `catppuccin.spotify-player.enable` |
+    | Thunderbird | `catppuccin.thunderbird.enable` |
+    | Tmux | `catppuccin.tmux.enable` |
+    | Vesktop | `catppuccin.vesktop.enable` |
+    | Vicinae | `catppuccin.vicinae.enable` |
+
+  </Accordion>
+</AccordionGroup>
+
+## NixOS programs
+
+These programs are available through the NixOS module. Import `catppuccin.nixosModules.catppuccin` to use them. See the [NixOS module page](/modules/nixos) for setup instructions.
+
+| Program | Option key | Description |
+|---------|------------|-------------|
+| Cursors | `catppuccin.cursors.enable` | System-wide Catppuccin cursor theme |
+| Fcitx5 | `catppuccin.fcitx5.enable` | Catppuccin theme for the Fcitx5 input method |
+| Gitea | `catppuccin.gitea.enable` | Catppuccin theme for a self-hosted Gitea instance |
+| Forgejo | `catppuccin.forgejo.enable` | Catppuccin theme for a self-hosted Forgejo instance |
+| GRUB | `catppuccin.grub.enable` | Catppuccin theme for the GRUB bootloader |
+| GTK | `catppuccin.gtk.enable` | System-wide Catppuccin GTK theme |
+| Limine | `catppuccin.limine.enable` | Catppuccin theme for the Limine bootloader |
+| Plymouth | `catppuccin.plymouth.enable` | Catppuccin boot splash theme via Plymouth |
+| SDDM | `catppuccin.sddm.enable` | Catppuccin login screen theme for SDDM |
+| TTY | `catppuccin.tty.enable` | Catppuccin color palette for the Linux virtual console |
+
+<Tip>
+  Both the NixOS and home-manager modules share some program names (such as `cursors`, `fcitx5`, and `gtk`). The NixOS version sets system defaults; the home-manager version applies per-user overrides on top.
+</Tip>
+
+## See also
+
+<CardGroup cols={2}>
+  <Card title="Home Manager module" icon="house" href="/modules/home-manager">
+    How to import and configure the home-manager module.
+  </Card>
+  <Card title="NixOS module" icon="display" href="/modules/nixos">
+    How to import and configure the NixOS module.
+  </Card>
+</CardGroup>

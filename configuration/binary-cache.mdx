@@ -1,0 +1,81 @@
+---
+title: "Speed up builds with the Catppuccin binary cache"
+description: "Add the Catppuccin Cachix binary cache to skip local compilation of theme derivations and fetch pre-built outputs from the cache instead."
+---
+
+Some Catppuccin ports are not available in Nixpkgs and must be built from source during evaluation. The Catppuccin project maintains a [Cachix](https://cachix.org) binary cache at `catppuccin.cachix.org` that holds pre-built derivations for every supported release. Enabling it means Nix can download theme files directly from the cache rather than compiling them on your machine.
+
+## Enable via the module option
+
+The simplest way to configure the cache is through the module option:
+
+```nix configuration.nix or home.nix
+{
+  catppuccin.cache.enable = true;
+}
+```
+
+When this is set to `true`, the module adds the following to `nix.settings` automatically:
+
+```nix
+{
+  nix.settings = {
+    extra-substituters = [ "https://catppuccin.cachix.org" ];
+    extra-trusted-public-keys = [
+      "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
+    ];
+  };
+}
+```
+
+<Note>
+  The `nix.settings.extra-substituters` option only takes effect for users listed in `nix.settings.trusted-users`, or when the user running Nix is `root`. If you are building as a non-root user and do not see cache hits, add your username to `nix.settings.trusted-users` in your NixOS configuration.
+
+  ```nix configuration.nix
+  {
+    nix.settings.trusted-users = [ "root" "@wheel" ];
+  }
+  ```
+</Note>
+
+## Manual setup
+
+If you prefer to configure the cache without using the module option — for example, in a non-module context or to apply the settings before importing catppuccin/nix — add the substituter and key directly:
+
+<CodeGroup>
+
+```nix NixOS (configuration.nix)
+{
+  nix.settings = {
+    extra-substituters = [ "https://catppuccin.cachix.org" ];
+    extra-trusted-public-keys = [
+      "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
+    ];
+  };
+}
+```
+
+```nix nix.conf equivalent
+# /etc/nix/nix.conf or ~/.config/nix/nix.conf
+extra-substituters = https://catppuccin.cachix.org
+extra-trusted-public-keys = catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU=
+```
+
+</CodeGroup>
+
+You can also add it with the Cachix CLI if you have Cachix installed:
+
+```bash
+cachix use catppuccin
+```
+
+This writes the substituter and key to your Nix configuration automatically.
+
+## Reference
+
+| Setting | Value |
+|---|---|
+| Substituter | `https://catppuccin.cachix.org` |
+| Trusted public key | `catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU=` |
+
+See [Global options](/configuration/global-options) for the full `catppuccin.cache.enable` option reference.

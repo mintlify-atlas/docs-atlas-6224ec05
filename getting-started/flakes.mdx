@@ -1,0 +1,145 @@
+---
+title: "Get started with Catppuccin for Nix using Flakes"
+description: "Add catppuccin/nix as a flake input and import the NixOS and home-manager modules to apply Catppuccin themes declaratively across your system."
+---
+
+Flakes are the recommended setup method for `catppuccin/nix`. They give you pinned, reproducible inputs and the simplest import path for both NixOS and home-manager configurations.
+
+<Steps>
+  <Step title="Add the flake input">
+    Add `catppuccin/nix` to your `flake.nix` inputs. Choose the channel that matches your nixpkgs.
+
+    <Tabs>
+      <Tab title="Unstable">
+        ```nix
+        {
+          inputs = {
+            nixpkgs.url = "nixpkgs/nixos-unstable";
+            catppuccin.url = "github:catppuccin/nix";
+          };
+        }
+        ```
+      </Tab>
+      <Tab title="25.11">
+        ```nix
+        {
+          inputs = {
+            nixpkgs.url = "nixpkgs/nixos-25.11";
+            catppuccin.url = "github:catppuccin/nix/release-25.11";
+          };
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Import the NixOS module">
+    In your `nixosConfigurations`, add `catppuccin.nixosModules.catppuccin` to the module list:
+
+    ```nix
+    {
+      nixosConfigurations.my-pc = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./configuration.nix
+          catppuccin.nixosModules.catppuccin
+        ];
+      };
+    }
+    ```
+  </Step>
+
+  <Step title="Import the home-manager module">
+    If you use home-manager as a NixOS module, import `catppuccin.homeModules.catppuccin` inside the `home-manager.users` block:
+
+    ```nix
+    {
+      nixosConfigurations.my-pc = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./configuration.nix
+
+          catppuccin.nixosModules.catppuccin
+          home-manager.nixosModules.home-manager
+
+          {
+            home-manager.users.pepperjack = {
+              imports = [
+                ./home.nix
+                catppuccin.homeModules.catppuccin
+              ];
+            };
+          }
+        ];
+      };
+    }
+    ```
+
+    If you use a [standalone home-manager installation](https://nix-community.github.io/home-manager/index.xhtml#sec-install-standalone), pass the module through `homeManagerConfiguration` instead:
+
+    ```nix
+    {
+      homeConfigurations.pepperjack = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        modules = [
+          ./home.nix
+          catppuccin.homeModules.catppuccin
+        ];
+      };
+    }
+    ```
+
+    <Note>
+      The attribute `catppuccin.homeManagerModules.catppuccin` still works but is deprecated. Use `catppuccin.homeModules.catppuccin` in all new configurations.
+    </Note>
+  </Step>
+</Steps>
+
+## Complete flake.nix example
+
+A full `flake.nix` that wires up both a NixOS module home-manager installation and a standalone home-manager configuration:
+
+```nix flake.nix
+{
+  inputs = {
+    nixpkgs.url = "nixpkgs/nixos-unstable";
+    catppuccin.url = "github:catppuccin/nix";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { nixpkgs, catppuccin, home-manager, ... }: {
+    # For NixOS module home-manager installations
+    nixosConfigurations.pepperjacksComputer = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./configuration.nix
+
+        catppuccin.nixosModules.catppuccin
+        # if you use home-manager
+        home-manager.nixosModules.home-manager
+
+        {
+          # if you use home-manager
+          home-manager.users.pepperjack = {
+            imports = [
+              ./home.nix
+              catppuccin.homeModules.catppuccin
+            ];
+          };
+        }
+      ];
+    };
+
+    # For standalone home-manager installations
+    homeConfigurations.pepperjack = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      modules = [
+        ./home.nix
+        catppuccin.homeModules.catppuccin
+      ];
+    };
+  };
+}
+```
+
+With the modules imported, you can set your theme in `configuration.nix` or `home.nix` using the [global options](/configuration/global-options).

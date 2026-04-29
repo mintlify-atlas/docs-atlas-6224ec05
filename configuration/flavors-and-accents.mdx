@@ -1,0 +1,85 @@
+---
+title: "Catppuccin flavors and accent colors"
+description: "Catppuccin ships four flavors ranging from light to dark and 14 accent colors. Set them globally or override per program in your Nix configuration."
+---
+
+Catppuccin defines two axes of customization: a **flavor** that controls the overall background lightness of the palette, and an **accent** that picks the highlight color used for active elements, links, and decorations. Both can be set once at the global level so every enabled module inherits them, or overridden on a per-program basis when you need a specific application to look different.
+
+<Tip>
+  The default flavor is `mocha` — the darkest option and the one most Catppuccin users reach for first. If you are new to the project, start with `mocha` and `mauve` before exploring other combinations.
+</Tip>
+
+## Flavors
+
+Catppuccin has four flavors. Every module that ships a Catppuccin theme supports all four.
+
+| Flavor | Tone | Description |
+|---|---|---|
+| `latte` | Light | The only light-mode flavor. Warm, cream-toned backgrounds. |
+| `frappe` | Medium-dark | Cool, muted blue-grey tones. A softer dark option. |
+| `macchiato` | Dark | Richer and more saturated than Frappé, slightly lighter than Mocha. |
+| `mocha` | Darkest | The deepest flavor and the project default. Bold, high-contrast pastels. |
+
+Set the flavor globally:
+
+```nix configuration.nix or home.nix
+{
+  catppuccin.flavor = "mocha"; # latte | frappe | macchiato | mocha
+}
+```
+
+Override for a single program:
+
+```nix home.nix
+{
+  catppuccin.flavor = "mocha";
+
+  # Use the light theme just for bat
+  catppuccin.bat.flavor = "latte";
+}
+```
+
+## Accent colors
+
+Accents are used by modules that support them — for example, cursor themes, some terminal colorschemes, and desktop environment components. There are 14 accents drawn from the Catppuccin palette.
+
+| Accent | | Accent | |
+|---|---|---|---|
+| `rosewater` | Warm pinkish white | `flamingo` | Soft pink |
+| `pink` | Medium pink | `mauve` | Muted purple (default) |
+| `red` | Desaturated red | `maroon` | Deep rose |
+| `peach` | Warm orange | `yellow` | Soft yellow |
+| `green` | Muted green | `teal` | Blue-green |
+| `sky` | Light blue | `sapphire` | Mid blue |
+| `blue` | Vivid blue | `lavender` | Pale violet |
+
+Set the accent globally:
+
+```nix configuration.nix or home.nix
+{
+  catppuccin.accent = "mauve"; # any of the 14 values above
+}
+```
+
+### All valid accent values
+
+```nix
+# Full list of accepted accent strings
+"blue" | "flamingo" | "green" | "lavender" | "maroon"
+| "mauve" | "peach" | "pink" | "red" | "rosewater"
+| "sapphire" | "sky" | "teal" | "yellow"
+```
+
+## Setting both globally
+
+```nix home.nix
+{
+  catppuccin = {
+    enable = true;
+    flavor = "macchiato";
+    accent = "sapphire";
+  };
+}
+```
+
+Every module that respects `catppuccin.flavor` and `catppuccin.accent` will pick up these values. See [Global options](/configuration/global-options) for the complete list of top-level settings.
